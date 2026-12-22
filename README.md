@@ -1,18 +1,18 @@
-# Instant enquiry reply: gym and rental agency demos
+# Instant enquiry reply: gym, rental agency and caterer demos
 
 **Problem:** website enquiries wait hours or days for a first reply.
-**Result:** each enquiry gets a friendly first reply by email, is saved in Google Sheets, and the owner is alerted on Telegram. In 21 test runs, 16 replies were written and handed to Gmail in about 3 seconds. The slowest took 25 seconds, when the AI service was busy. Gmail then refused to deliver those 21 emails, because many similar test messages went to one inbox within minutes. A delivery test with spaced-out enquiries is still to do.
+**Result:** each enquiry gets a friendly first reply by email, is saved in Google Sheets, and the owner is alerted on Telegram. In 21 test runs of the gym and rental demos, 16 replies were written and handed to Gmail in about 3 seconds. The slowest took 25 seconds, when the AI service was busy. Gmail then refused to deliver those 21 emails, because many similar test messages went to one inbox within minutes. A delivery test with spaced-out enquiries is still to do. The caterer demo was tested with email switched off.
 
-Both businesses here are made up. Built on my [AI lead responder](https://github.com/maheshganduri-dev/n8n-ai-lead-responder).
+All three businesses here are made up. Built on my [AI lead responder](https://github.com/maheshganduri-dev/n8n-ai-lead-responder).
 
-| | Gym | Rental agency |
-|---|---|---|
-| Sorts enquiries by | In-person, online, program | Landlord, renter, current tenant |
-| Alerts | The coach | The right team |
-| Flags for a person | Injury, health condition, under 18 | Emergency repair, safety risk, complaint, dispute |
-| Never does | Training, medical or supplement advice | Rent estimates, fees, legal advice |
+| | Gym | Rental agency | Caterer |
+|---|---|---|---|
+| Sorts enquiries by | In-person, online, program | Landlord, renter, current tenant | Wedding, work event, private party |
+| Alerts | The coach | The right team | The events manager |
+| Flags for a person | Injury, health condition, under 18 | Emergency repair, safety risk, complaint, dispute | Allergy, event within two weeks, over 150 guests, complaint |
+| Never does | Training, medical or supplement advice | Rent estimates, fees, legal advice | Prices, free dates, allergy safety promises |
 
-**See recorded test results:** [gym demo](https://maheshganduri-dev.github.io/n8n-enquiry-reply-demos/gym.html) and [rental agency demo](https://maheshganduri-dev.github.io/n8n-enquiry-reply-demos/property.html).
+**See recorded test results:** [gym demo](https://maheshganduri-dev.github.io/n8n-enquiry-reply-demos/gym.html), [rental agency demo](https://maheshganduri-dev.github.io/n8n-enquiry-reply-demos/property.html) and [caterer demo](https://maheshganduri-dev.github.io/n8n-enquiry-reply-demos/catering.html). The caterer reply also asks for the details a quote still needs.
 
 ## How it works
 
@@ -25,10 +25,10 @@ If the AI is down after 5 tries, a standard reply goes out and the owner is told
 ## Set it up
 
 1. Follow the setup in the [AI lead responder](https://github.com/maheshganduri-dev/n8n-ai-lead-responder#set-it-up): it covers n8n, the keys and Google sign-in.
-2. In the Google Sheet, add two tabs named `Gym demo` and `Property demo` with this first row, in this order:
+2. In the Google Sheet, add three tabs named `Gym demo`, `Property demo` and `Catering demo` with this first row, in this order:
    `Timestamp | Name | Email | Phone | Details | Message | AI reply | Status | Score | Type | Summary | Needs a person`
-3. Import `workflow/gym.json` and `workflow/property.json`, select your Gmail and Google Sheets credentials, and publish.
-4. Run `node form/serve.mjs`, then open http://localhost:8080/gym or http://localhost:8080/property.
+3. Import `workflow/gym.json`, `workflow/property.json` and `workflow/catering.json`, select your Gmail and Google Sheets credentials, and publish.
+4. Run `node form/serve.mjs`, then open http://localhost:8080/gym, http://localhost:8080/property or http://localhost:8080/catering.
 
 To change the wording, business details or form, edit `src/demos.mjs` and run `node build.mjs`.
 
@@ -39,7 +39,7 @@ node --test "tests/*.test.mjs"
 node tests/send.mjs you@example.com
 ```
 
-The second command sends six sample enquiries at the same moment, with replies going to your own inbox.
+The second command sends nine sample enquiries at the same moment, with replies going to your own inbox.
 
 ## Before real use
 

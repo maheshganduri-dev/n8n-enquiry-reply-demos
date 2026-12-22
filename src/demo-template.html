@@ -29,7 +29,7 @@
 <body>
 <main>
   <h1>{{PITCH}}</h1>
-  <p class="note">{{BUSINESS}} is a made-up business. The replies below are real AI results from tests on 22 December 2026. Gmail did not deliver these test emails, because too many similar ones were sent at once. Email addresses were changed and a "demo" tag was removed from the alerts. Pick an enquiry to see what happened.</p>
+  <p class="note">{{BUSINESS}} is a made-up business. {{NOTE}} Pick an enquiry to see what happened.</p>
   <div class="pick" id="pick"></div>
   <div class="cols" aria-live="polite">
     <section><h2>The enquiry</h2><p class="muted" id="who"></p><p class="text" id="msg"></p></section>
@@ -55,7 +55,7 @@
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
     el('who').textContent = `${d.name} · ${d.details}`;
     el('msg').textContent = d.message;
-    el('when').textContent = `The email reply, written and handed to Gmail in ${d.seconds} seconds`;
+    el('when').textContent = `{{WHEN}} ${d.seconds} seconds`;
     el('subject').textContent = d.subject;
     el('reply').textContent = d.reply;
     el('alert').textContent = d.alert;

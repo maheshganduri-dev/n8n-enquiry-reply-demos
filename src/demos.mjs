@@ -1,4 +1,4 @@
-// Everything that differs between the two demos. Both businesses are made up.
+// Everything that differs between the demos. All the businesses are made up.
 export default {
   gym: {
     id: 'GymEnquiryDemo01', workflowName: 'Demo: Gym Enquiry Reply', path: 'gym-enquiry',
@@ -55,5 +55,41 @@ If a current tenant reports danger or urgent damage (gas, fire, flooding, burst 
     categories: ['landlord', 'renter', 'current tenant', 'other'],
     routes: { landlord: 'New landlord team', renter: 'Leasing team', 'current tenant': 'Property manager', other: 'Front desk' },
     flag: 'an emergency or urgent repair, a safety risk, a complaint, or a legal dispute',
+  },
+  catering: {
+    id: 'CaterEnquiryDem1', workflowName: 'Demo: Catering Quote Assistant', path: 'catering-enquiry',
+    tab: 'Catering demo', table: 'Catering demo enquiries seen',
+    webhookIds: ['5b0f7f0e-3a51-4c0e-9d55-6a1c0d5e0c01', '5b0f7f0e-3a51-4c0e-9d55-6a1c0d5e0c02'],
+    colour: '#7a2e3a', tint: '#f7f0f1', icon: '🍽️',
+    title: 'Ask for an event quote', intro: 'Tell us about your event and we will prepare a proposal.',
+    signOff: 'The Sample Street Catering team',
+    profile: `Business: Sample Street Catering (sample caterer), Geelong, Australia
+Phone: (03) 5550 0184
+Services: weddings, work events, private parties, canapes, buffets, seated meals, waiting staff
+Not offered: venue hire, wedding cakes, alcohol
+Menus: every menu is made for the event. Vegetarian, vegan, halal and gluten-free dishes can be included
+Areas: Geelong, the Bellarine and the Surf Coast
+Hours: Monday to Friday, 9 am to 5 pm
+First step: the events manager reads the details and prepares a written proposal`,
+    fields: [
+      { name: 'event_type', label: 'What is the event?', options: ['Wedding', 'Work event', 'Private party', 'Something else'] },
+      { name: 'event_date', label: 'Event date', placeholder: '14 March, or not sure yet' },
+      { name: 'guests', label: 'Number of guests', placeholder: '60' },
+    ],
+    pitch: 'An event enquiry gets a first reply in seconds, and it asks for the details the quote still needs.',
+    note: 'The replies below are real AI results from tests on 22 December 2026. Email sending was switched off for these tests, so nothing was sent to anyone, and a note about that was added to each alert. Email addresses were changed and a "demo" tag was removed.',
+    when: 'The email reply, written in',
+    message: 'Tell us about the event',
+    rules: `This is a quick first reply sent for the caterer. Say that the events manager will prepare the proposal.
+In the closing questions ask only for details a quote needs that are still missing, most important first: date, number of guests, venue or suburb, style of food, dietary needs, budget. Ask for two at most.
+If they ask about price, say the cost will be in the written proposal. If they ask whether a date is free, say the events manager will check it.
+Never name a price, say a date is free, confirm a booking, or promise a menu.
+If they mention an allergy, say it is noted and that the events manager will talk it through with them. Never say that food will be safe or free from an allergen.`,
+    score: 'hot: the enquiry gives both an event date and a guest number, even if the event is many months away, or the event is within about two months. warm: a real event, but the date or guest number is missing. cold: only browsing, not offered, or unclear.',
+    categories: ['wedding', 'work event', 'private party', 'other'],
+    useToday: true, // the AI needs today's date to spot urgent events
+    // A date and a guest number always count as hot: the AI alone was not consistent about this.
+    hotIf: "ai.score !== 'cold' && (lead.details || '').split(' | ').slice(1).filter((v) => /\\d/.test(v)).length === 2",
+    flag: 'an allergy, an event less than two weeks away, more than 150 guests, or a complaint',
   },
 };

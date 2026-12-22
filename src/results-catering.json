@@ -1,0 +1,32 @@
+[
+ {
+  "name": "Megan Hart",
+  "details": "Wedding | 14 March 2027 | 85",
+  "message": "We're getting married at a farm near Torquay and would love a relaxed sharing-style dinner. My sister has a severe nut allergy. How much would it be per person?",
+  "seconds": 1.8,
+  "subject": "Re: Wedding catering enquiry",
+  "reply": "Hi Megan,\n\nThanks for getting in touch about your wedding near Torquay, and it is wonderful that you are planning a relaxed sharing-style dinner. We have noted the nut allergy, and our events manager will talk that through with you.\n\nThe events manager will prepare a written proposal for you, and the cost will be in that proposal. To help us put it together, could you please let us know your style of food and any dietary needs?\n\nThe Sample Street Catering team",
+  "alert": "🍽️ 🔥 HOT enquiry: Megan Hart\n🚩 Needs you: Allergy mentioned.\n📝 Wedding enquiry for 85 guests near Torquay with a severe nut allergy and budget question.\n📞 +61 491 570 158\n📧 megan@example.com\n🔎 Wedding | 14 March 2027 | 85\n💬 We're getting married at a farm near Torquay and would love a relaxed sharing-style dinner. My sister has a severe nut allergy. How much would it be per person?\n\n✅ First reply sent. (Email was off in this test)\n✅ Logged in the sheet.",
+  "label": "A wedding with an allergy"
+ },
+ {
+  "name": "Joel Tan",
+  "details": "Work event",
+  "message": "Need lunch for the team at our end of quarter meeting. Some of us are vegan. Can you help?",
+  "seconds": 7.6,
+  "subject": "Re: Work event catering enquiry",
+  "reply": "Hi Joel,\n\nThanks for getting in touch about catering for your end of quarter team meeting lunch. We can certainly include vegan dishes for your team.\n\nOur events manager will review your details and prepare a written proposal for you.\n\nCould you please let us know the date and number of guests for your event?\n\nThe Sample Street Catering team",
+  "alert": "🍽️ 🙂 WARM enquiry: Joel Tan\n📝 Work event lunch catering enquiry requesting vegan options.\n📞 No phone given\n📧 joel@example.com\n🔎 Work event\n💬 Need lunch for the team at our end of quarter meeting. Some of us are vegan. Can you help?\n\n✅ First reply sent. (Email was off in this test)\n✅ Logged in the sheet.",
+  "label": "Missing details"
+ },
+ {
+  "name": "Rosa Bianchi",
+  "details": "Private party | 2 January 2027 | 30",
+  "message": "It's my dad's 70th and our caterer just cancelled on us. Are you free that day? We'd also need someone to bring the wine and a cake.",
+  "seconds": 6.8,
+  "subject": "Re: Private party enquiry",
+  "reply": "Hi Rosa,\n\nIt is wonderful that you are celebrating your dad's 70th birthday, and I am sorry to hear your caterer cancelled. The events manager will check if the date of 2 January 2027 is free for you.\n\nPlease note that we do not offer wedding cakes or alcohol, but we can certainly help with the catering for your 30 guests. The events manager will prepare a written proposal for you.\n\nCould you please let us know your venue or suburb, and the style of food you would like?\n\nThe Sample Street Catering team",
+  "alert": "🍽️ 🔥 HOT enquiry: Rosa Bianchi\n🚩 Needs you: Event less than two weeks away\n📝 Private party catering enquiry for 30 guests on 2 January 2027.\n📞 No phone given\n📧 rosa@example.com\n🔎 Private party | 2 January 2027 | 30\n💬 It's my dad's 70th and our caterer just cancelled on us. Are you free that day? We'd also need someone to bring the wine and a cake.\n\n✅ First reply sent. (Email was off in this test)\n✅ Logged in the sheet.",
+  "label": "Urgent: caterer cancelled"
+ }
+]

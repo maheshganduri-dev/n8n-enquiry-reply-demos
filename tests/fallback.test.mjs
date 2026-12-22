@@ -2,7 +2,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-for (const demo of ['gym', 'property']) {
+test('catering: a date and a guest number make an enquiry hot', () => {
+  const wf = JSON.parse(readFileSync(new URL('../workflow/catering.json', import.meta.url), 'utf8'));
+  const code = wf.nodes.find((n) => n.name === 'Prepare reply').parameters.jsCode;
+  const score = (details, ai) => new Function('$', '$json', code)(() => ({ first: () => ({ json: { name: 'A', sign_off: 'T', details } }) }),
+    { candidates: [{ content: { parts: [{ text: JSON.stringify({ paragraphs: ['x'], score: ai }) }] } }] })[0].json.score;
+  assert.equal(score('Wedding | 14 March 2027 | 85', 'warm'), 'hot');
+  assert.equal(score('Wedding | not sure yet | 85', 'warm'), 'warm');
+  assert.equal(score('Work event', 'warm'), 'warm');
+  assert.equal(score('Wedding | 14 March 2027 | 85', 'cold'), 'cold');
+});
+for (const demo of ['gym', 'property', 'catering']) {
   const wf = JSON.parse(readFileSync(new URL(`../workflow/${demo}.json`, import.meta.url), 'utf8'));
   const code = wf.nodes.find((n) => n.name === 'Prepare reply').parameters.jsCode;
   const run = (json) => new Function('$', '$json', code)(() => ({ first: () => ({ json: { name: 'Ana Lee', sign_off: 'TEAM' } }) }), json)[0].json;

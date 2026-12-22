@@ -8,5 +8,10 @@
     {"tag":"rent1","name":"Helen Brandt","phone":"+61 491 570 157","enquiry_type":"Switching property manager","suburb":"Rangeville","message":"Our current manager takes days to call back. We have a 3-bedroom house and the lease ends in February. What rent could we get and what do you charge?"},
     {"tag":"rent2","name":"Tom Ellery","phone":"","enquiry_type":"I am a current tenant","suburb":"Newtown","message":"There is water pouring through the kitchen ceiling next to the light fitting and I can't find where to turn it off."},
     {"tag":"rent3","name":"Aisha Karim","phone":"","enquiry_type":"Finding a home to rent","suburb":"","message":"Looking for a 2 bed unit from mid January, up to $480 a week. We have a small dog. Do you have anything available on Saturday to look at?"}
+  ],
+  "catering-enquiry": [
+    {"tag":"cater1","name":"Megan Hart","phone":"+61 491 570 158","event_type":"Wedding","event_date":"14 March 2027","guests":"85","message":"We're getting married at a farm near Torquay and would love a relaxed sharing-style dinner. My sister has a severe nut allergy. How much would it be per person?"},
+    {"tag":"cater2","name":"Joel Tan","phone":"","event_type":"Work event","event_date":"","guests":"","message":"Need lunch for the team at our end of quarter meeting. Some of us are vegan. Can you help?"},
+    {"tag":"cater3","name":"Rosa Bianchi","phone":"","event_type":"Private party","event_date":"2 January 2027","guests":"30","message":"It's my dad's 70th and our caterer just cancelled on us. Are you free that day? We'd also need someone to bring the wine and a cake."}
   ]
 }
