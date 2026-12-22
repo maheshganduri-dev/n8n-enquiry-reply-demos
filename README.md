@@ -1,7 +1,7 @@
 # Instant enquiry reply: gym and rental agency demos
 
 **Problem:** website enquiries wait hours or days for a first reply.
-**Result:** each enquiry gets a friendly first reply by email, is saved in Google Sheets, and the owner is alerted on Telegram. In 21 test runs, 16 emails went out in about 3 seconds. The slowest took 25 seconds, when the AI service was busy.
+**Result:** each enquiry gets a friendly first reply by email, is saved in Google Sheets, and the owner is alerted on Telegram. In 21 test runs, 16 replies were written and handed to Gmail in about 3 seconds. The slowest took 25 seconds, when the AI service was busy. Gmail then refused to deliver those 21 emails, because many similar test messages went to one inbox within minutes. A delivery test with spaced-out enquiries is still to do.
 
 Both businesses here are made up. Built on my [AI lead responder](https://github.com/maheshganduri-dev/n8n-ai-lead-responder).
 
@@ -42,6 +42,8 @@ node tests/send.mjs you@example.com
 The second command sends six sample enquiries at the same moment, with replies going to your own inbox.
 
 ## Before real use
+
+Gmail can accept an email and refuse it moments later, and the alert still says the reply was sent. Watch the sender's inbox for "Message blocked" notices, and use a proper business email service for more than a few enquiries a day.
 
 Add a CAPTCHA and rate limiting: anyone who can reach the form can make your Gmail account send an email. AI replies can be wrong, so read the first ones and adjust the rules.
 
