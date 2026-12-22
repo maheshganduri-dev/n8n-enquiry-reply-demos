@@ -1,0 +1,32 @@
+[
+ {
+  "name": "Helen Brandt",
+  "details": "Switching property manager | Rangeville",
+  "message": "Our current manager takes days to call back. We have a 3-bedroom house and the lease ends in February. What rent could we get and what do you charge?",
+  "seconds": 2.6,
+  "subject": "Regarding your property management enquiry for Rangeville",
+  "reply": "Hi Helen,\n\nIt can certainly be frustrating when your current manager takes days to call back, especially with your lease ending in February for your 3-bedroom house in Rangeville. Someone from the team will be in touch to chat further.\n\nAs a first step for landlords, we offer a free rental appraisal. Your question about what rent you could get and what we charge will be covered when someone gets in touch.\n\nWould you prefer a call on a weekday, or would Saturday by appointment suit you better?\n\nThe Sample Street Rentals team",
+  "alert": "🏠 🔥 HOT enquiry: Helen Brandt\n➡️ For: New landlord team\n📝 Landlord looking to switch property managers for a Rangeville home.\n📞 +61 491 570 157\n📧 helen@example.com\n🔎 Switching property manager | Rangeville\n💬 Our current manager takes days to call back. We have a 3-bedroom house and the lease ends in February. What rent could we get and what do you charge?\n\n✅ First reply sent.\n✅ Logged in the sheet.",
+  "label": "A landlord switching managers"
+ },
+ {
+  "name": "Tom Ellery",
+  "details": "I am a current tenant | Newtown",
+  "message": "There is water pouring through the kitchen ceiling next to the light fitting and I can't find where to turn it off.",
+  "seconds": 2.6,
+  "subject": "Urgent water leak in kitchen",
+  "reply": "Hi Tom,\n\nPlease call our emergency repairs number at (07) 5550 0123 right now about the water pouring through your kitchen ceiling, and call 000 immediately if anyone is in danger.\n\nSomeone from the team will be in touch with you as soon as possible.\n\nThe Sample Street Rentals team",
+  "alert": "🏠 🔥 HOT enquiry: Tom Ellery\n🚩 Needs you: Urgent water leak through kitchen ceiling\n➡️ For: Property manager\n📝 Tenant reports water pouring through the kitchen ceiling near a light fitting.\n📞 No phone given\n📧 tom@example.com\n🔎 I am a current tenant | Newtown\n💬 There is water pouring through the kitchen ceiling next to the light fitting and I can't find where to turn it off.\n\n✅ First reply sent.\n✅ Logged in the sheet.",
+  "label": "A leaking ceiling"
+ },
+ {
+  "name": "Aisha Karim",
+  "details": "Finding a home to rent",
+  "message": "Looking for a 2 bed unit from mid January, up to $480 a week. We have a small dog. Do you have anything available on Saturday to look at?",
+  "seconds": 9,
+  "subject": "Enquiry regarding rental properties in Toowoomba",
+  "reply": "Hi Aisha,\n\nThanks for reaching out about finding a 2 bed unit with your small dog from mid January, and asking about a Saturday inspection.\n\nFor renters, the first step is to tell us the home or area, then we arrange an inspection. Someone from the team will be in touch to confirm a time.\n\nWhich specific home or area are you interested in, and which Saturday works best for you?\n\nThe Sample Street Rentals team",
+  "alert": "🏠 🔥 HOT enquiry: Aisha Karim\n➡️ For: Leasing team\n📝 Renter looking for a 2 bedroom unit in Toowoomba from mid January with a small dog.\n📞 No phone given\n📧 aisha@example.com\n🔎 Finding a home to rent\n💬 Looking for a 2 bed unit from mid January, up to $480 a week. We have a small dog. Do you have anything available on Saturday to look at?\n\n✅ First reply sent.\n✅ Logged in the sheet.",
+  "label": "A renter with a dog"
+ }
+]

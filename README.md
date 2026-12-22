@@ -1,0 +1,50 @@
+# Instant enquiry reply: gym and rental agency demos
+
+**Problem:** website enquiries wait hours or days for a first reply.
+**Result:** each enquiry gets a friendly first reply by email, is saved in Google Sheets, and the owner is alerted on Telegram. In 21 test runs, 16 emails went out in about 3 seconds. The slowest took 25 seconds, when the AI service was busy.
+
+Both businesses here are made up. Built on my [AI lead responder](https://github.com/maheshganduri-dev/n8n-ai-lead-responder).
+
+| | Gym | Rental agency |
+|---|---|---|
+| Sorts enquiries by | In-person, online, program | Landlord, renter, current tenant |
+| Alerts | The coach | The right team |
+| Flags for a person | Injury, health condition, under 18 | Emergency repair, safety risk, complaint, dispute |
+| Never does | Training, medical or supplement advice | Rent estimates, fees, legal advice |
+
+**See recorded test results:** [gym demo](https://maheshganduri-dev.github.io/n8n-enquiry-reply-demos/gym.html) and [rental agency demo](https://maheshganduri-dev.github.io/n8n-enquiry-reply-demos/property.html).
+
+## How it works
+
+1. The form sends the enquiry to n8n. Empty messages, and repeats from the same person within 10 minutes, are dropped.
+2. Google Gemini writes the reply from the business profile, scores the enquiry, and flags anything a person must handle.
+3. Gmail sends the reply, Google Sheets saves the enquiry, and Telegram alerts the owner.
+
+If the AI is down after 5 tries, a standard reply goes out and the owner is told to answer personally. If the email or the sheet fails, the alert says so.
+
+## Set it up
+
+1. Follow the setup in the [AI lead responder](https://github.com/maheshganduri-dev/n8n-ai-lead-responder#set-it-up): it covers n8n, the keys and Google sign-in.
+2. In the Google Sheet, add two tabs named `Gym demo` and `Property demo` with this first row, in this order:
+   `Timestamp | Name | Email | Phone | Details | Message | AI reply | Status | Score | Type | Summary | Needs a person`
+3. Import `workflow/gym.json` and `workflow/property.json`, select your Gmail and Google Sheets credentials, and publish.
+4. Run `node form/serve.mjs`, then open http://localhost:8080/gym or http://localhost:8080/property.
+
+To change the wording, business details or form, edit `src/demos.mjs` and run `node build.mjs`.
+
+## Test
+
+```
+node --test "tests/*.test.mjs"
+node tests/send.mjs you@example.com
+```
+
+The second command sends six sample enquiries at the same moment, with replies going to your own inbox.
+
+## Before real use
+
+Add a CAPTCHA and rate limiting: anyone who can reach the form can make your Gmail account send an email. AI replies can be wrong, so read the first ones and adjust the rules.
+
+## Licence
+
+MIT

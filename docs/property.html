@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Street Rentals: instant enquiry reply demo</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#20262b;background:#edf2f7}
+  main{max-width:1040px;margin:0 auto;padding:40px 20px 56px}
+  h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:0 0 12px;max-width:24em}
+  .note{color:#4b545b;margin:0 0 28px;max-width:44em}
+  .pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+  .pick button{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid #1f4e79;background:#fff;color:#1f4e79;cursor:pointer}
+  .pick button[aria-pressed=true]{background:#1f4e79;color:#fff}
+  .pick button:focus-visible{outline:3px solid #1f4e7966;outline-offset:2px}
+  .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
+  section{background:#fff;border:1px solid #d6dbdf;border-radius:12px;padding:20px 22px}
+  h2{font-size:1rem;margin:0 0 12px;color:#1f4e79}
+  .right{display:grid;gap:20px}
+  .text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+  .muted{color:#4b545b;margin:0 0 10px}
+  .subject{font-weight:700;margin:0 0 10px}
+  footer{margin-top:28px;color:#4b545b;max-width:44em}
+  a{color:#1f4e79}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Landlords, renters and tenants each get the right first reply in seconds, and the right team is alerted.</h1>
+  <p class="note">Sample Street Rentals is a made-up business. The replies below are real results from tests on 22 December 2026. Email addresses were changed and a "demo" tag was removed from the alerts. Pick an enquiry to see what happened.</p>
+  <div class="pick" id="pick"></div>
+  <div class="cols" aria-live="polite">
+    <section><h2>The enquiry</h2><p class="muted" id="who"></p><p class="text" id="msg"></p></section>
+    <div class="right">
+      <section><h2 id="when"></h2><p class="subject" id="subject"></p><p class="text" id="reply"></p></section>
+      <section><h2>The alert on the owner's phone</h2><p class="text" id="alert"></p></section>
+    </div>
+  </div>
+  <footer>Each enquiry is also saved in a Google Sheet. The AI may only use facts the business provides, so it does not quote prices or promise times. Built by <a href="https://github.com/maheshganduri-dev">Mahesh Ganduri</a>.</footer>
+</main>
+<script>
+  const data = [
+ {
+  "name": "Helen Brandt",
+  "details": "Switching property manager | Rangeville",
+  "message": "Our current manager takes days to call back. We have a 3-bedroom house and the lease ends in February. What rent could we get and what do you charge?",
+  "seconds": 2.6,
+  "subject": "Regarding your property management enquiry for Rangeville",
+  "reply": "Hi Helen,\n\nIt can certainly be frustrating when your current manager takes days to call back, especially with your lease ending in February for your 3-bedroom house in Rangeville. Someone from the team will be in touch to chat further.\n\nAs a first step for landlords, we offer a free rental appraisal. Your question about what rent you could get and what we charge will be covered when someone gets in touch.\n\nWould you prefer a call on a weekday, or would Saturday by appointment suit you better?\n\nThe Sample Street Rentals team",
+  "alert": "🏠 🔥 HOT enquiry: Helen Brandt\n➡️ For: New landlord team\n📝 Landlord looking to switch property managers for a Rangeville home.\n📞 +61 491 570 157\n📧 helen@example.com\n🔎 Switching property manager | Rangeville\n💬 Our current manager takes days to call back. We have a 3-bedroom house and the lease ends in February. What rent could we get and what do you charge?\n\n✅ First reply sent.\n✅ Logged in the sheet.",
+  "label": "A landlord switching managers"
+ },
+ {
+  "name": "Tom Ellery",
+  "details": "I am a current tenant | Newtown",
+  "message": "There is water pouring through the kitchen ceiling next to the light fitting and I can't find where to turn it off.",
+  "seconds": 2.6,
+  "subject": "Urgent water leak in kitchen",
+  "reply": "Hi Tom,\n\nPlease call our emergency repairs number at (07) 5550 0123 right now about the water pouring through your kitchen ceiling, and call 000 immediately if anyone is in danger.\n\nSomeone from the team will be in touch with you as soon as possible.\n\nThe Sample Street Rentals team",
+  "alert": "🏠 🔥 HOT enquiry: Tom Ellery\n🚩 Needs you: Urgent water leak through kitchen ceiling\n➡️ For: Property manager\n📝 Tenant reports water pouring through the kitchen ceiling near a light fitting.\n📞 No phone given\n📧 tom@example.com\n🔎 I am a current tenant | Newtown\n💬 There is water pouring through the kitchen ceiling next to the light fitting and I can't find where to turn it off.\n\n✅ First reply sent.\n✅ Logged in the sheet.",
+  "label": "A leaking ceiling"
+ },
+ {
+  "name": "Aisha Karim",
+  "details": "Finding a home to rent",
+  "message": "Looking for a 2 bed unit from mid January, up to $480 a week. We have a small dog. Do you have anything available on Saturday to look at?",
+  "seconds": 9,
+  "subject": "Enquiry regarding rental properties in Toowoomba",
+  "reply": "Hi Aisha,\n\nThanks for reaching out about finding a 2 bed unit with your small dog from mid January, and asking about a Saturday inspection.\n\nFor renters, the first step is to tell us the home or area, then we arrange an inspection. Someone from the team will be in touch to confirm a time.\n\nWhich specific home or area are you interested in, and which Saturday works best for you?\n\nThe Sample Street Rentals team",
+  "alert": "🏠 🔥 HOT enquiry: Aisha Karim\n➡️ For: Leasing team\n📝 Renter looking for a 2 bedroom unit in Toowoomba from mid January with a small dog.\n📞 No phone given\n📧 aisha@example.com\n🔎 Finding a home to rent\n💬 Looking for a 2 bed unit from mid January, up to $480 a week. We have a small dog. Do you have anything available on Saturday to look at?\n\n✅ First reply sent.\n✅ Logged in the sheet.",
+  "label": "A renter with a dog"
+ }
+];
+  const el = (id) => document.getElementById(id);
+  const buttons = data.map((d, i) => {
+    const b = document.createElement('button');
+    b.textContent = d.label;
+    b.onclick = () => show(i);
+    el('pick').append(b);
+    return b;
+  });
+  function show(i) {
+    const d = data[i];
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    el('who').textContent = `${d.name} · ${d.details}`;
+    el('msg').textContent = d.message;
+    el('when').textContent = `The email reply, sent ${d.seconds} seconds later`;
+    el('subject').textContent = d.subject;
+    el('reply').textContent = d.reply;
+    el('alert').textContent = d.alert;
+  }
+  show(0);
+</script>
+</body>
+</html>
